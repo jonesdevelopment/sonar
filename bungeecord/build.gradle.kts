@@ -13,7 +13,11 @@ dependencies {
   implementation(project(":api"))
   implementation(project(":common"))
 
-  compileOnly(rootProject.libs.bungeecord)
+  compileOnly(rootProject.libs.bungeecord.api)
+  compileOnly(rootProject.libs.bungeecord.chat)
+  compileOnly(rootProject.libs.bungeecord.protocol)
+  compileOnly(rootProject.libs.bungeecord.proxy)
+  compileOnly(rootProject.libs.bungeecord.serializer)
 
   implementation(rootProject.libs.bstats.bungee)
   implementation(rootProject.libs.libby.bungee)
