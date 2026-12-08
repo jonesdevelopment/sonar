@@ -27,6 +27,11 @@ import xyz.jonesdev.sonar.api.antibot.protocol.ProtocolVersion;
 import xyz.jonesdev.sonar.common.protocol.SonarPacket;
 import xyz.jonesdev.sonar.common.util.ProtocolUtil;
 
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 @Getter
 @ToString
 @NoArgsConstructor
@@ -37,6 +42,49 @@ public final class TransferPacket implements SonarPacket {
 
   @Override
   public void encode(final ByteBuf byteBuf, final @NotNull ProtocolVersion protocolVersion) throws Exception {
+    if (protocolVersion.greaterThanOrEquals(ProtocolVersion.MINECRAFT_26_4)) {
+      final int queryIndex = destinationHost.indexOf('?');
+      if (queryIndex >= 0) {
+        ProtocolUtil.writeString(byteBuf, destinationHost.substring(0, queryIndex));
+        ProtocolUtil.writeVarInt(byteBuf, destinationPort);
+
+        String query = destinationHost.substring(queryIndex + 1);
+        final int nullIndex = query.indexOf('\0');
+        if (nullIndex >= 0) {
+          query = query.substring(0, nullIndex);
+        }
+
+        final Map<String, String> properties = new LinkedHashMap<>();
+        if (!query.isEmpty()) {
+          for (final String entry : query.split("&")) {
+            final int sep = entry.indexOf('=');
+            try {
+              final String key = URLDecoder.decode(sep >= 0 ? entry.substring(0, sep) : entry, StandardCharsets.UTF_8);
+              if (!key.equals("_o")) {
+                final String value = sep >= 0
+                  ? URLDecoder.decode(entry.substring(sep + 1), StandardCharsets.UTF_8) : "";
+                properties.put(key, value);
+              }
+            } catch (IllegalArgumentException ignored) {
+              // Ignore malformed query parameter
+            }
+          }
+        }
+
+        ProtocolUtil.writeVarInt(byteBuf, properties.size());
+        for (final Map.Entry<String, String> property : properties.entrySet()) {
+          ProtocolUtil.writeString(byteBuf, property.getKey());
+          ProtocolUtil.writeString(byteBuf, property.getValue());
+        }
+        return;
+      }
+
+      ProtocolUtil.writeString(byteBuf, destinationHost);
+      ProtocolUtil.writeVarInt(byteBuf, destinationPort);
+      ProtocolUtil.writeVarInt(byteBuf, 0); // empty properties map
+      return;
+    }
+
     ProtocolUtil.writeString(byteBuf, destinationHost);
     ProtocolUtil.writeVarInt(byteBuf, destinationPort);
   }
