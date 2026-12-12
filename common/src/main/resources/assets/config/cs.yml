@@ -136,7 +136,7 @@ verification:
       # Regex pro validitaci "client brand"
       valid-regex: ^[!-~ §]+$
       # Maximální délka "client brand" při verifikaci
-      max-length: 64
+      max-length: 128
 
     # Regex pro validování jmen při verifikaci
     valid-name-regex: ^[a-zA-Z0-9_]+$

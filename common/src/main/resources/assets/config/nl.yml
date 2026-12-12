@@ -135,7 +135,7 @@ verification:
       # Regex voor het valideren van Minecraft-klantmerken tijdens verificatie
       valid-regex: ^[!-~ §]+$
       # Maximale lengte van het Minecraft-klantmerk tijdens verificatie
-      max-length: 64
+      max-length: 128
 
     # Regex voor het valideren van gebruikersnamen tijdens verificatie
     valid-name-regex: ^[a-zA-Z0-9_]+$

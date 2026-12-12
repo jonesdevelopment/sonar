@@ -136,7 +136,7 @@ verification:
       # Regex for validating client brands during verification
       valid-regex: ^[!-~ §]+$
       # Maximum client brand length during verification
-      max-length: 64
+      max-length: 128
 
     # Regex for validating usernames during verification
     valid-name-regex: ^[a-zA-Z0-9_]+$

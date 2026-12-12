@@ -135,7 +135,7 @@ verification:
       # Regex pour valider les marques client lors de la vérification
       valid-regex: ^[!-~ §]+$
       # Longueur maximale de la marque client lors de la vérification
-      max-length: 64
+      max-length: 128
 
     # Regex pour valider les noms d'utilisateur lors de la vérification
     valid-name-regex: ^[a-zA-Z0-9_]+$

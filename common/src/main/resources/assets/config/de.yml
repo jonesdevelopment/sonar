@@ -133,7 +133,7 @@ verification:
       # Regex zur Validierung von Client-Marken während der Überprüfung
       valid-regex: ^[!-~ §]+$
       # Maximale Länge der Client-Marke während der Überprüfung
-      max-length: 64
+      max-length: 128
 
     # Regex zur Validierung von Benutzernamen während der Überprüfung
     valid-name-regex: ^[a-zA-Z0-9_]+$

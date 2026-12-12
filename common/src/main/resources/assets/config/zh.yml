@@ -133,7 +133,7 @@ verification:
       # 用于检查客户端标识符的正则表达式
       valid-regex: ^[!-~ §]+$
       # 客户端标识符的最长长度限制
-      max-length: 64
+      max-length: 128
 
     # 用于检查用户名是否有效的正则表达式
     valid-name-regex: ^[a-zA-Z0-9_]+$
