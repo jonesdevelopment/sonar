@@ -34,6 +34,7 @@ public final class HandshakePacket implements SonarPacket {
 
   private static final String FORGE_TOKEN = "\0FML\0";
   private static final int MAXIMUM_HOSTNAME_LENGTH = 255 + FORGE_TOKEN.length() + 1;
+  private static final int MODERN_MAXIMUM_HOSTNAME_LENGTH = 1024 + FORGE_TOKEN.length() + 1;
 
   // https://wiki.vg/Protocol#Handshaking
   public static final int STATUS = 1;
@@ -48,7 +49,9 @@ public final class HandshakePacket implements SonarPacket {
   @Override
   public void decode(final ByteBuf byteBuf, final ProtocolVersion protocolVersion) {
     protocolVersionId = ProtocolUtil.readVarInt(byteBuf);
-    hostname = ProtocolUtil.readString(byteBuf, MAXIMUM_HOSTNAME_LENGTH);
+    final int maxHostnameLength = protocolVersionId >= ProtocolVersion.MINECRAFT_26_4.getProtocol()
+      ? MODERN_MAXIMUM_HOSTNAME_LENGTH : MAXIMUM_HOSTNAME_LENGTH;
+    hostname = ProtocolUtil.readString(byteBuf, maxHostnameLength);
     port = byteBuf.readUnsignedShort();
     intent = ProtocolUtil.readVarInt(byteBuf);
   }

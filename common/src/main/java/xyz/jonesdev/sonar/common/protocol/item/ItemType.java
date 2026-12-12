@@ -91,7 +91,10 @@ public enum ItemType {
     if (protocolVersion.lessThanOrEquals(MINECRAFT_26_2)) {
       return 1133;
     }
-    return 1238;
+    if (protocolVersion.lessThanOrEquals(MINECRAFT_26_3)) {
+      return 1238;
+    }
+    return 1262;
   }, protocolVersion -> {
     if (protocolVersion.lessThanOrEquals(MINECRAFT_1_21)) {
       return 26;
@@ -108,7 +111,10 @@ public enum ItemType {
     if (protocolVersion.lessThanOrEquals(MINECRAFT_26_2)) {
       return 46;
     }
-    return 48;
+    if (protocolVersion.lessThanOrEquals(MINECRAFT_26_3)) {
+      return 48;
+    }
+    return 49;
   });
 
   private final Function<ProtocolVersion, Integer> id;

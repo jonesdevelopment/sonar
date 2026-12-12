@@ -78,7 +78,8 @@ public enum ProtocolVersion {
   MINECRAFT_1_21_11(774, "1.21.11"),
   MINECRAFT_26_1(775, "26.1"),
   MINECRAFT_26_2(776, "26.2"),
-  MINECRAFT_26_3(777, "26.3");
+  MINECRAFT_26_3(777, "26.3"),
+  MINECRAFT_26_4(778, "26.4");
 
   private final int protocol;
   private final String name;

@@ -44,9 +44,11 @@ public final class DimensionRegistry {
   public final CompoundBinaryTag CODEC_26_1;
   public final CompoundBinaryTag CODEC_26_2;
   public final CompoundBinaryTag CODEC_26_3;
+  public final CompoundBinaryTag CODEC_26_4;
   public final CompoundBinaryTag TAGS_26_1;
   public final CompoundBinaryTag TAGS_26_2;
   public final CompoundBinaryTag TAGS_26_3;
+  public final CompoundBinaryTag TAGS_26_4;
 
   static {
     CODEC_1_16 = getCodec("codec_1_16.nbt");
@@ -65,9 +67,11 @@ public final class DimensionRegistry {
     CODEC_26_1 = getCodec("codec_26_1.nbt");
     CODEC_26_2 = getCodec("codec_26_2.nbt");
     CODEC_26_3 = getCodec("codec_26_3.nbt");
+    CODEC_26_4 = getCodec("codec_26_4.nbt");
     TAGS_26_1 = getCodec("tags_26_1.nbt");
     TAGS_26_2 = getCodec("tags_26_2.nbt");
     TAGS_26_3 = getCodec("tags_26_3.nbt");
+    TAGS_26_4 = getCodec("tags_26_4.nbt");
   }
 
   private @NotNull CompoundBinaryTag getCodec(final @NotNull String fileName) {

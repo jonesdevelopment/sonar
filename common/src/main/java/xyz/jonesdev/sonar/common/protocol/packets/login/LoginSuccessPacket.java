@@ -66,6 +66,10 @@ public final class LoginSuccessPacket implements SonarPacket {
     if (protocolVersion.greaterThanOrEquals(ProtocolVersion.MINECRAFT_26_2)) {
       ProtocolUtil.writeUUID(byteBuf, sessionId);
     }
+
+    if (protocolVersion.greaterThanOrEquals(ProtocolVersion.MINECRAFT_26_4)) {
+      byteBuf.writeByte(0); // connection options (no encryption or compression)
+    }
   }
 
   @Override

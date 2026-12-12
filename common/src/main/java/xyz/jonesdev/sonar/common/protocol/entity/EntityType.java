@@ -70,7 +70,10 @@ public enum EntityType {
     if (protocolVersion.lessThanOrEquals(MINECRAFT_26_2)) {
       return 89;
     }
-    return 90;
+    if (protocolVersion.lessThanOrEquals(MINECRAFT_26_3)) {
+      return 90;
+    }
+    return 92;
   }),
   MINECART(protocolVersion -> {
     if (protocolVersion.lessThanOrEquals(MINECRAFT_1_13_2)) {
@@ -118,7 +121,10 @@ public enum EntityType {
     if (protocolVersion.lessThanOrEquals(MINECRAFT_26_2)) {
       return 85;
     }
-    return 86;
+    if (protocolVersion.lessThanOrEquals(MINECRAFT_26_3)) {
+      return 86;
+    }
+    return 88;
   });
 
   private final Function<ProtocolVersion, Integer> id;
