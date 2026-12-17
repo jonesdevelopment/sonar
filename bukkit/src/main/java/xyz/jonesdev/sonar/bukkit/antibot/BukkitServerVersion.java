@@ -85,7 +85,8 @@ public enum BukkitServerVersion {
   MINECRAFT_26_1,
   MINECRAFT_26_2,
   MINECRAFT_26_3,
-  MINECRAFT_26_4;
+  MINECRAFT_26_4,
+  MINECRAFT_26_4_1;
 
   static final BukkitServerVersion[] REVERSED_VALUES;
 
