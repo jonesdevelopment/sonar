@@ -78,7 +78,13 @@ final class BukkitInboundHandler extends InboundHandlerAdapter {
         return;
       }
 
-      final int packetId = ProtocolUtil.readVarInt(byteBuf);
+      final int packetId;
+      try {
+        packetId = ProtocolUtil.readVarInt(byteBuf);
+      } catch (Throwable throwable) {
+        byteBuf.release();
+        throw ProtocolUtil.DEBUG ? new DecoderException(throwable) : QuietDecoderException.INSTANCE;
+      }
       final SonarPacket packet = registry.createPacket(packetId);
 
       // Skip the packet if it's not registered within Sonar's packet registry
