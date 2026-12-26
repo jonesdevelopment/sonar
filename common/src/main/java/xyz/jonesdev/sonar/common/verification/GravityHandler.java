@@ -211,6 +211,8 @@ public final class GravityHandler extends VerificationHandler {
 
   private void handleMovement(final double x, final double y, final double z,
                               final boolean onGround, final boolean rotated) {
+    checkState(Double.isFinite(y), "non-finite y: " + y);
+
     if (!checkMovement) {
       // No need to continue checking if the gravity and collision checks are disabled
       if (!enableGravityCheck && !enableCollisionsCheck) {
